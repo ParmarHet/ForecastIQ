@@ -1,0 +1,232 @@
+import { Link } from 'react-router-dom';
+import { TrendingUp, BarChart3, Brain, Zap, Shield, Globe, ArrowRight, CheckCircle, Sparkles } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+
+export function Home() {
+  const { user } = useAuth();
+
+  const features = [
+    {
+      icon: Brain,
+      title: 'AI-Powered Predictions',
+      description: 'Advanced machine learning algorithms analyze your historical data to generate accurate forecasts.',
+    },
+    {
+      icon: BarChart3,
+      title: 'Interactive Analytics',
+      description: 'Visualize trends with stunning, interactive charts and comprehensive business insights.',
+    },
+    {
+      icon: Zap,
+      title: 'Real-Time Processing',
+      description: 'Get instant forecasts with our high-performance processing engine.',
+    },
+    {
+      icon: Shield,
+      title: 'Secure & Private',
+      description: 'Your data is encrypted and protected with enterprise-grade security.',
+    },
+    {
+      icon: Globe,
+      title: 'Multi-Region Support',
+      description: 'Forecast demand across different cities, regions, and markets.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Smart Filters',
+      description: 'Customize predictions with advanced filters for products, categories, and more.',
+    },
+  ];
+
+  const benefits = [
+    'Reduce inventory costs by up to 30%',
+    'Improve forecast accuracy by 40%',
+    'Make data-driven business decisions',
+    'Identify market trends early',
+    'Optimize supply chain operations',
+    'Increase customer satisfaction',
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-950">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMiI+PHBhdGggZD0iTTM2IDE2YzAtMS4xLjktMiAyLTJzMiAuOSAyIDItLjkgMi0yIDItMi0uOS0yLTJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] pointer-events-none opacity-40"></div>
+
+      <div className="relative">
+        <section className="pt-20 pb-32 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-100">
+                <Sparkles className="w-4 h-4" />
+                AI-Powered Demand Forecasting
+              </div>
+              <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+                <span className="bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent">
+                  Predict the Future
+                </span>
+                <br />
+                <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+                  of Your Business
+                </span>
+              </h1>
+              <p className="text-xl text-gray-400 mb-10 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
+                Transform your historical sales data into actionable insights. Make smarter inventory decisions, optimize operations, and stay ahead of market trends.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-500">
+                <Link
+                  to={user ? '/dashboard' : '/signup'}
+                  className="group relative px-8 py-4 rounded-xl font-semibold text-white overflow-hidden transition-all hover:scale-105"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-600 transition-all group-hover:from-blue-500 group-hover:to-cyan-500"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-600 blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                  <span className="relative flex items-center gap-2">
+                    {user ? 'Go to Dashboard' : 'Start Forecasting'}
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+                <Link
+                  to="#features"
+                  className="px-8 py-4 rounded-xl font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all"
+                >
+                  Learn More
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-700">
+              {[
+                { value: '40%', label: 'Forecast Accuracy' },
+                { value: '10K+', label: 'Predictions Made' },
+                { value: '99.9%', label: 'Uptime' },
+              ].map((stat, index) => (
+                <div
+                  key={index}
+                  className="relative group"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                  <div className="relative bg-gray-900/50 backdrop-blur-xl border border-white/5 rounded-2xl p-8 text-center hover:border-white/10 transition-all">
+                    <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-2">
+                      {stat.value}
+                    </div>
+                    <div className="text-gray-400 text-sm font-medium">{stat.label}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="py-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                Powerful Features for
+                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent"> Smart Forecasting</span>
+              </h2>
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                Everything you need to make accurate predictions and data-driven decisions
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {features.map((feature, index) => (
+                <div
+                  key={index}
+                  className="group relative"
+                  style={{
+                    animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
+                  }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <div className="relative h-full bg-gray-900/50 backdrop-blur-xl border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-all">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <feature.icon className="w-6 h-6 text-blue-400" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
+                    <p className="text-gray-400 leading-relaxed">{feature.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-3xl blur-3xl"></div>
+              <div className="relative bg-gray-900/80 backdrop-blur-xl border border-white/5 rounded-3xl p-12 md:p-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div>
+                    <h2 className="text-4xl font-bold text-white mb-6">
+                      Transform Your Business with
+                      <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent"> Data-Driven Insights</span>
+                    </h2>
+                    <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+                      Join hundreds of businesses making smarter decisions with accurate demand forecasting.
+                    </p>
+                    <ul className="space-y-4">
+                      {benefits.map((benefit, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <div className="w-6 h-6 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <CheckCircle className="w-4 h-4 text-blue-400" />
+                          </div>
+                          <span className="text-gray-300">{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-3xl opacity-20"></div>
+                    <div className="relative bg-gray-950/50 border border-white/10 rounded-2xl p-8 backdrop-blur-xl">
+                      <TrendingUp className="w-full h-64 text-blue-400/20" strokeWidth={0.5} />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center">
+                          <div className="text-6xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-2">
+                            40%
+                          </div>
+                          <div className="text-gray-400 font-medium">Better Accuracy</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 px-4 sm:px-6 lg:px-8 mb-20">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Ready to Get Started?
+            </h2>
+            <p className="text-gray-400 text-lg mb-10">
+              Join thousands of businesses making smarter decisions with ForecastIQ
+            </p>
+            <Link
+              to={user ? '/dashboard' : '/signup'}
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 transition-all hover:scale-105 shadow-lg shadow-blue-500/25"
+            >
+              {user ? 'Go to Dashboard' : 'Start Free Trial'}
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
