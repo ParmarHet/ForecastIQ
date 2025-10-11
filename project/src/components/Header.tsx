@@ -27,104 +27,245 @@ export function Header() {
   ] : [];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-gray-950/80 backdrop-blur-2xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-lg blur-lg opacity-50 group-hover:opacity-75 transition-opacity"></div>
-              <div className="relative bg-gradient-to-r from-blue-600 to-cyan-500 p-2 rounded-lg">
-                <TrendingUp className="w-6 h-6 text-white" />
-              </div>
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
-              ForecastIQ
-            </span>
-          </Link>
+    // <header className="sticky top-0 z-50">
+    //   <div className="absolute inset-0 bg-gradient-to-b from-gray-950/80 to-gray-900/60 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-blue-500/10"></div>
+    //   <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    //     <div className="flex justify-between items-center h-16">
+    //       <Link to="/" className="flex items-center gap-2 group">
+    //         <div className="relative">
+    //           <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity duration-300"></div>
+    //           <div className="relative bg-gradient-to-r from-blue-600 to-cyan-500 p-2 rounded-xl shadow-md shadow-blue-500/20">
+    //             <TrendingUp className="w-6 h-6 text-white animate-pulseConstellation" />
+    //           </div>
+    //         </div>
+    //         <span className="text-xl font-bold bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+    //           ForecastIQ
+    //         </span>
+    //       </Link>
 
-          {user && (
-            <>
-              <nav className="hidden md:flex items-center gap-1">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                      isActive(link.to)
-                        ? 'bg-blue-500/10 text-blue-400'
-                        : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
-                    }`}
-                  >
-                    <link.icon className="w-4 h-4" />
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
+    //       {user && (
+    //         <>
+    //           <nav className="hidden md:flex items-center gap-2">
+    //             {navLinks.map((link) => (
+    //               <Link
+    //                 key={link.to}
+    //                 to={link.to}
+    //                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
+    //                   isActive(link.to)
+    //                     ? 'bg-white/10 text-blue-300 shadow-inner shadow-blue-500/20'
+    //                     : 'text-gray-300 hover:text-white hover:bg-white/5 hover:shadow-lg hover:shadow-blue-500/10'
+    //                 } backdrop-blur-sm border border-white/5`}
+    //               >
+    //                 <link.icon className="w-4 h-4 animate-pulseConstellation" />
+    //                 {link.label}
+    //               </Link>
+    //             ))}
+    //           </nav>
 
-              <div className="hidden md:flex items-center">
-                <button
-                  onClick={handleSignOut}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-gray-200 hover:bg-white/5 transition-all"
-                >
-                  <LogOut className="w-4 h-4" />
-                  Sign Out
-                </button>
-              </div>
+    //           <div className="hidden md:flex items-center">
+    //             <button
+    //               onClick={handleSignOut}
+    //               className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-sm border border-white/5 hover:shadow-lg hover:shadow-blue-500/10"
+    //             >
+    //               <LogOut className="w-4 h-4 animate-pulseConstellation" />
+    //               Sign Out
+    //             </button>
+    //           </div>
 
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg text-gray-400 hover:text-gray-200 hover:bg-white/5 transition-all"
-              >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </>
-          )}
+    //           <button
+    //             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+    //             className="md:hidden p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-sm border border-white/5"
+    //             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+    //           >
+    //             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+    //           </button>
+    //         </>
+    //       )}
 
-          {!user && (
-            <div className="flex items-center gap-2">
-              <Link
-                to="/login"
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-gray-200 hover:bg-white/5 transition-all"
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/signup"
-                className="px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:from-blue-500 hover:to-cyan-500 transition-all shadow-lg shadow-blue-500/25"
-              >
-                Get Started
-              </Link>
-            </div>
-          )}
+    //       {!user && (
+    //         <div className="flex items-center gap-2">
+    //           <Link
+    //             to="/login"
+    //             className="px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-sm border border-white/5 hover:shadow-lg hover:shadow-blue-500/10"
+    //           >
+    //             Sign In
+    //           </Link>
+    //           <Link
+    //             to="/signup"
+    //             className="px-4 py-2 rounded-xl text-sm font-medium bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:from-blue-500 hover:to-cyan-400 transition-all duration-300 shadow-md shadow-blue-500/20 border border-white/10"
+    //           >
+    //             Get Started
+    //           </Link>
+    //         </div>
+    //       )}
+    //     </div>
+
+    //     {user && mobileMenuOpen && (
+    //       <div className="md:hidden py-4 space-y-2 border-t border-white/10 bg-gray-950/80 backdrop-blur-xl animate-growIn">
+    //         {navLinks.map((link) => (
+    //           <Link
+    //             key={link.to}
+    //             to={link.to}
+    //             onClick={() => setMobileMenuOpen(false)}
+    //             className={`flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
+    //               isActive(link.to)
+    //                 ? 'bg-white/10 text-blue-300 shadow-inner shadow-blue-500/20'
+    //                 : 'text-gray-300 hover:text-white hover:bg-white/5 hover:shadow-lg hover:shadow-blue-500/10'
+    //             } backdrop-blur-sm border border-white/5 mx-2`}
+    //           >
+    //             <link.icon className="w-4 h-4 animate-pulseConstellation" />
+    //             {link.label}
+    //           </Link>
+    //         ))}
+    //         <button
+    //           onClick={handleSignOut}
+    //           className="w-full flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-sm border border-white/5 mx-2 hover:shadow-lg hover:shadow-blue-500/10"
+    //         >
+    //           <LogOut className="w-4 h-4 animate-pulseConstellation" />
+    //           Sign Out
+    //         </button>
+    //       </div>
+    //     )}
+    //   </div>
+
+    //   <style>{`
+    //     @keyframes pulseConstellation {
+    //       0%, 100% { transform: scale(1); opacity: 0.7; }
+    //       50% { transform: scale(1.2); opacity: 1; }
+    //     }
+    //     @keyframes growIn {
+    //       0% { transform: translateY(-10px); opacity: 0; }
+    //       100% { transform: translateY(0); opacity: 1; }
+    //     }
+    //     .animate-pulseConstellation {
+    //       animation: pulseConstellation 3s ease-in-out infinite;
+    //     }
+    //     .animate-growIn {
+    //       animation: growIn 0.3s ease-out forwards;
+    //     }
+    //   `}</style>
+    // </header>
+    <header className="sticky top-0 z-50">
+  {/* Glassmorphic background */}
+  <div className="mx-auto max-w-7xl rounded-full px-5 py-2 transition-all duration-300 absolute inset-0 bg-white/5 backdrop-blur-3xl border-b border-white/10 shadow-lg shadow-white/5"></div>
+
+  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="flex justify-between items-center h-16">
+      <Link to="/" className="flex items-center gap-2 group">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-300"></div>
+          <div className="relative bg-gradient-to-r from-blue-600 to-cyan-500 p-2 rounded-full shadow-md shadow-blue-500/10">
+            <TrendingUp className="w-6 h-6 text-white animate-pulseConstellation" />
+          </div>
         </div>
+        <span className="text-xl font-bold bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+          ForecastIQ
+        </span>
+      </Link>
 
-        {user && mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-1 border-t border-white/5 animate-in slide-in-from-top-5 fade-in">
+      {user && (
+        <>
+          <nav className="hidden md:flex items-center gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                   isActive(link.to)
-                    ? 'bg-blue-500/10 text-blue-400'
-                    : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
-                }`}
+                    ? 'bg-white/10 text-blue-300 shadow-inner shadow-blue-500/20'
+                    : 'text-gray-300 hover:text-white hover:bg-white/5 hover:shadow-lg hover:shadow-blue-500/10'
+                } backdrop-blur-xl border border-white/10`}
               >
-                <link.icon className="w-4 h-4" />
+                <link.icon className="w-4 h-4 animate-pulseConstellation" />
                 {link.label}
               </Link>
             ))}
+          </nav>
+
+          <div className="hidden md:flex items-center">
             <button
               onClick={handleSignOut}
-              className="w-full flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:text-gray-200 hover:bg-white/5 transition-all"
+              className="flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-xl border border-white/10 hover:shadow-lg hover:shadow-blue-500/10"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-4 h-4 animate-pulseConstellation" />
               Sign Out
             </button>
           </div>
-        )}
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-full text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-xl border border-white/10"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </>
+      )}
+
+      {!user && (
+        <div className="flex items-center gap-2">
+          <Link
+            to="/login"
+            className="px-5 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-xl border border-white/10 hover:shadow-lg hover:shadow-blue-500/10"
+          >
+            Sign In
+          </Link>
+          <Link
+            to="/signup"
+            className="px-5 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:from-blue-500 hover:to-cyan-400 transition-all duration-300 shadow-md shadow-blue-500/10 border border-white/10"
+          >
+            Get Started
+          </Link>
+        </div>
+      )}
+    </div>
+
+    {user && mobileMenuOpen && (
+      <div className="md:hidden py-4 space-y-2 border-t border-white/10 bg-white/5 backdrop-blur-3xl animate-growIn">
+        {navLinks.map((link) => (
+          <Link
+            key={link.to}
+            to={link.to}
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+              isActive(link.to)
+                ? 'bg-white/10 text-blue-300 shadow-inner shadow-blue-500/20'
+                : 'text-gray-300 hover:text-white hover:bg-white/5 hover:shadow-lg hover:shadow-blue-500/10'
+            } backdrop-blur-xl border border-white/10 mx-2`}
+          >
+            <link.icon className="w-4 h-4 animate-pulseConstellation" />
+            {link.label}
+          </Link>
+        ))}
+        <button
+          onClick={handleSignOut}
+          className="w-full flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 backdrop-blur-xl border border-white/10 mx-2 hover:shadow-lg hover:shadow-blue-500/10"
+        >
+          <LogOut className="w-4 h-4 animate-pulseConstellation" />
+          Sign Out
+        </button>
       </div>
-    </header>
+    )}
+  </div>
+
+  <style>{`
+    @keyframes pulseConstellation {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    @keyframes growIn {
+      0% { transform: translateY(-10px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .animate-pulseConstellation {
+      animation: pulseConstellation 3s ease-in-out infinite;
+    }
+    .animate-growIn {
+      animation: growIn 0.3s ease-out forwards;
+    }
+  `}</style>
+</header>
+
+
   );
 }

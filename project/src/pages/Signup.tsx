@@ -23,14 +23,14 @@ export function Signup() {
       return;
     }
 
-    if (password.length < 6) {
-      showToast('Password must be at least 6 characters', 'error');
-      return;
-    }
+    // if (password.length < 6) {
+    //   showToast('Password must be at least 6 characters', 'error');
+    //   return;
+    // }
 
     setLoading(true);
 
-    const { error } = await signUp(email, password, fullName, companyName);
+    const { error } = await signUp(email, password, companyName);
 
     if (error) {
       showToast(error.message || 'Failed to create account', 'error');
@@ -65,26 +65,11 @@ export function Signup() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label htmlFor="fullName" className="block text-sm font-medium text-gray-300 mb-2">
-                Full Name
-              </label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input
-                  id="fullName"
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 bg-gray-950/50 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 transition-all"
-                  placeholder="John Doe"
-                />
-              </div>
-            </div>
+
 
             <div>
               <label htmlFor="companyName" className="block text-sm font-medium text-gray-300 mb-2">
-                Company Name <span className="text-gray-500">(Optional)</span>
+                Company Name
               </label>
               <div className="relative">
                 <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
@@ -93,6 +78,7 @@ export function Signup() {
                   type="text"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
+                  required
                   className="w-full pl-11 pr-4 py-3 bg-gray-950/50 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 transition-all"
                   placeholder="Acme Inc."
                 />
